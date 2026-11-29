@@ -185,7 +185,7 @@
     .ticker-track { overflow: hidden; flex: 1; white-space: nowrap; padding: 7px 0; }
     .ticker-content {
       display: inline-block; padding-left: 100%;
-      animation: ticker-scroll 34s linear infinite;
+      animation: ticker-scroll 55s linear infinite;
       font-size: 0.9rem; font-weight: 600; color: var(--primary-dark);
     }
     .ticker-wrap:hover .ticker-content,
@@ -618,6 +618,7 @@
     .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .filter-row > * { flex: 1; min-width: 155px; }
     /* ---------- নতুন ফিচার: মতামত বোর্ড ---------- */
+    .nt-comments { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; }
     .fb-card { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 13px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
     .fb-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.88rem; }
     .fb-head small { color: var(--muted); margin-left: auto; }
@@ -1244,6 +1245,8 @@
             <div class="form-group"><label>তারিখ</label><input type="date" id="ntDate" required /></div>
           </div>
           <div class="form-group"><label>বিস্তারিত নোটিশ</label><textarea id="ntBody" rows="2" required></textarea></div>
+          <div class="form-group"><label>📎 ছবি / PDF সংযুক্ত করুন (ঐচ্ছিক, সর্বোচ্চ ৪টি)</label><input type="file" id="ntFiles" accept="image/*,application/pdf" multiple />
+            <p style="font-size:0.76rem;color:var(--muted);margin-top:4px;">ছবি স্বয়ংক্রিয়ভাবে ছোট করা হবে। PDF প্রতিটি সর্বোচ্চ ১.৫ MB। ফাইল বেশি বড় হলে ডেটা ফাইল ভারী হয়ে সাইট ধীর হতে পারে।</p></div>
           <button type="submit" class="btn btn-primary btn-sm">📢 নোটিশ প্রকাশ করুন</button>
         </form>
         <div id="adminNoticesList"></div>
@@ -1560,10 +1563,10 @@ const PERPETUAL_ANCHORS = [
 
 // Default fallback data (old timestamp ensures live GitHub data.json always wins on first load)
 const defaultData = {
-  "updatedAt": "2026-11-27T09:51:39.598Z",
+  "updatedAt": "2026-11-29T01:04:36.409Z",
   "settings": {
     "name": "চৈনপুর পূর্বপাড়া জামে মসজিদ",
-    "address": "চৈনপুর পূর্বপাড়া, বাঙ্গরা বাজার, মুরাদনগর, কুমিল্লা",
+    "address": "চৈনপুর পূর্বপাড়া, বাঙ্গরা বাজার, কুমিল্লা",
     "passcode": "0420",
     "bkash": "01723416300 (পার্সোনাল) শাহ জালাল মাস্টার",
     "nagad": "0 (পার্সোনাল)",
@@ -1622,8 +1625,27 @@ const defaultData = {
     "eidImam": "মাওলানা মোঃ হাকিম মোল্লা",
     "eidNote": "ঈদের নামাজের পূর্বেই সদকাতুল ফিতর আদায় করার অনুরোধ রইল।"
   },
-  "notices": [],
-  "accounts": [],
+  "notices": [
+    {
+      "id": "n_1795914276409",
+      "title": "মসজিদের সামনে বাগান তৈরির প্রস্তাব",
+      "category": "জরুরি",
+      "date": "2026-11-29",
+      "body": "আসসালামু আলাইকুম এলাকাবাসী, আমাদের সকলের শ্রদ্ধেয় মুরুব্বী মরহুম আব্দুল খালেক সাহেবের সুযোগ্য পুত্র মোঃ আশিক ইকবাল আমাদের মসজিদের সামনের দক্ষিণপাশে একটি ফুলের বাগান করার প্রস্তাব দিয়েছে গত জুম্মায়।\nআপনারা যারা মসজিদে উপস্থিত থাকতে পারেন নাই তাদের মতামত এই অনলাইন প্ল্যাটফর্মে দেওয়ার অনুরোধ রইলো।"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "a_1795828170163",
+      "month": "2026-11",
+      "type": "expense",
+      "category": "বিদ্যুৎ ও গ্যাস বিল",
+      "amount": 802,
+      "date": "2026-11-28",
+      "note": "নভেম্বর মাসের বিল",
+      "payer": "hidden"
+    }
+  ],
   "comments": [
     {
       "id": "c1",
@@ -1644,7 +1666,13 @@ const defaultData = {
     "“যে ব্যক্তি আল্লাহর সন্তুষ্টির জন্য একটি মসজিদ নির্মাণ করবে, আল্লাহ তার জন্য জান্নাতে অনুরূপ একটি ঘর নির্মাণ করবেন।” — সহীহ বুখারী ও মুসলিম",
     "“তোমরা যা ব্যয় কর, তিনি তার প্রতিদান দেবেন। তিনি উত্তম রিজিকদাতা।” — সূরা সাবা: ৩৯",
     "“দান-সদকা সম্পদ কমায় না, বরং আল্লাহ এর দ্বারা সম্মান ও বরকত বৃদ্ধি করেন।” — সহীহ মুসলিম",
-    "চৈনপুর পূর্বপাড়া জামে মসজিদের উন্নয়নমূলক প্রকল্পে আপনার সামর্থ্য অনুযায়ী অংশগ্রহণ করুন।"
+    "চৈনপুর পূর্বপাড়া জামে মসজিদের উন্নয়নমূলক প্রকল্পে আপনার সামর্থ্য অনুযায়ী অংশগ্রহণ করুন।",
+    "\"সর্বোত্তম সদকা সেটাই, যা নিজের সচ্ছলতা বজায় রেখে করা হয়। দাতার হাত গ্রহীতার হাতের তুলনায় উত্তম। আর (যখন অর্থব্যয় করবে তখন) তোমার পোষ্য ও অধীনস্তদের দিয়ে শুরু করবে।\" -[সহীহ মুসলিম, হাদীস ১০৩৪]",
+    "\"তুমি যা কিছুই ব্যয় কর, সেটাই তোমার জন্যে সদকা, এমনকি তোমার স্ত্রীর মুখে যে নলাটি তুমি তুলে দাও সেটাও।\" -[সহীহ বুখারী, হাদীস ৫৩৫৪]",
+    "\"(দান না করে) তুমি তোমার হাতকে গলায় আটকে রেখো না, আবার তা সম্পূর্ণরূপে বিছিয়েও দিয়ো না। অন্যথায় তুমি তিরস্কৃত ও নিঃস্ব হয়ে পড়বে।\" -[সূরা ইসরা (১৭) : ২৯]",
+    "\"অর্থসম্পদ যার কম, যে অসচ্ছল, কষ্ট করে সে যা দান করে (সেটাই সর্বোত্তম সদকা)। আর তুমি তোমার অধীনস্তদের দিয়ে শুরু করো।\" -[সুনানে আবু দাউদ, হাদীস ১৬৭৯]",
+    "\"শয়তান তোমাদেরকে দরিদ্রতার ভয় দেখায় আর তোমাদেরকে মন্দ কাজের (কৃপণতার) আদেশ করে।\" -[সূরা বাকারা (২) : ২৬৮]",
+    "\"যদি তোমরা প্রকাশ্যে দান কর তবে তা কতই না উত্তম। আর যদি তা গোপনে কর এবং গরীবদের দিয়ে থাক তবে তা আরও উত্তম।\" -[সূরা বাকারা (২) : ২৭১]"
   ],
   "projects": [
     {
@@ -1908,6 +1936,14 @@ const defaultData = {
           "phone": "",
           "note": "",
           "photo": ""
+        },
+        {
+          "id": "m_1795866195226",
+          "name": "ডঃ মুহাম্মদ সোহেল ইকবাল",
+          "role": "পদবিহীন",
+          "phone": "01337868474",
+          "note": "",
+          "photo": "data:image/jpeg;base64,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"
         }
       ]
     }
@@ -2830,17 +2866,19 @@ function renderAccounts() {
 function renderNotices() {
   const cat = document.getElementById('noticeCatFilter').value || 'all';
   const list = cat === 'all' ? db.notices : db.notices.filter(n => n.category === cat);
-  const rc = n => `
-    <div class="notice-card ${n.category==='জরুরি'?'urgent':n.category==='অনুষ্ঠান'?'event':''}">
+  const rc = (n, full) => `
+    <div ${full ? `id="notice-${n.id}"` : ''} class="notice-card ${n.category==='জরুরি'?'urgent':n.category==='অনুষ্ঠান'?'event':''}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
         <span class="badge ${n.category==='জরুরি'?'badge-danger':n.category==='অনুষ্ঠান'?'badge-gold':'badge-ongoing'}">${n.category}</span>
         <span style="font-size:0.76rem;color:var(--muted);">📅 ${n.date}</span>
       </div>
       <h4 style="font-size:1rem;color:var(--primary-dark);margin-bottom:4px;">${n.title}</h4>
       <p style="font-size:0.86rem;color:var(--text);">${n.body}</p>
+      ${noticeAttachmentsHtml(n)}
+      ${full ? noticeCommentsHtml(n) : noticePreviewBtn(n)}
     </div>`;
-  document.getElementById('noticesList').innerHTML = list.map(rc).join('') || '<p style="color:var(--muted);">কোনো নোটিশ পাওয়া যায়নি।</p>';
-  document.getElementById('homeNoticesPreview').innerHTML = db.notices.slice(0, 2).map(rc).join('') || '<p style="color:var(--muted);">কোনো নোটিশ নেই।</p>';
+  document.getElementById('noticesList').innerHTML = list.map(n => rc(n, true)).join('') || '<p style="color:var(--muted);">কোনো নোটিশ পাওয়া যায়নি।</p>';
+  document.getElementById('homeNoticesPreview').innerHTML = db.notices.slice(0, 2).map(n => rc(n, false)).join('') || '<p style="color:var(--muted);">কোনো নোটিশ নেই।</p>';
 }
 
 function renderProjects() {
@@ -3030,7 +3068,7 @@ function renderAdminLists() {
   document.getElementById('adminAccountsList').innerHTML = db.accounts.slice(0, 25).map(a => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;font-size:0.84rem;"><div><span class="badge ${a.type==='income'?'badge-completed':'badge-danger'}">${a.type==='income'?'আয়':'ব্যয়'}</span> <strong>${a.category}</strong> — ${fmtTaka(a.amount)} (${a.date})${a.type === 'expense' ? `<div style="color:var(--muted);font-size:0.76rem;">পরিশোধ: ${payerInfo(a).label}</div>` : ''}</div><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="openAccountReceipt('entry','${a.id}')">🧾</button><button class="btn btn-danger btn-sm" onclick="deleteAccountEntry('${a.id}')">🗑️</button></div></div>`).join('');
 
   document.getElementById('ntDate').value = new Date().toISOString().slice(0, 10);
-  document.getElementById('adminNoticesList').innerHTML = db.notices.map(n => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;font-size:0.84rem;"><div><strong>[${n.category}] ${n.title}</strong> (${n.date})</div><button class="btn btn-danger btn-sm" onclick="deleteNotice('${n.id}')">🗑️</button></div>`).join('');
+  document.getElementById('adminNoticesList').innerHTML = db.notices.map(n => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;font-size:0.84rem;"><div><strong>[${n.category}] ${n.title}</strong> (${n.date})${(n.attachments || []).length ? ' 📎' + toBnNum(n.attachments.length) : ''}</div><button class="btn btn-danger btn-sm" onclick="deleteNotice('${n.id}')">🗑️</button></div>`).join('');
 
   document.getElementById('adminProjectsList').innerHTML = db.projects.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;flex-wrap:wrap;font-size:0.85rem;"><div><strong>${p.name}</strong> (${p.status}) — আদায়: ${fmtTaka(p.collected)} | ওয়াদা বাকি: ${fmtTaka(p.unpaidPledge || 0)}</div><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="editProject('${p.id}')">✏️ এডিট</button><button class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">🗑️</button></div></div>`).join('');
 
@@ -3137,10 +3175,78 @@ function addAccountEntry(e) {
   saveData(true); e.target.reset(); renderAll(); showToast('মাসিক হিসাব যুক্ত হয়েছে!');
 }
 function deleteAccountEntry(id) { db.accounts = db.accounts.filter(a => a.id !== id); saveData(true); renderAll(); }
-function addNotice(e) {
+/* ============================================================
+   ★ নোটিশে ছবি / PDF সংযুক্তি
+   ============================================================ */
+const NT_MAX_FILES = 4;
+const NT_MAX_PDF = 1.5 * 1024 * 1024;
+function readFileAsDataURL(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+}
+function dataUrlToBlob(dataUrl) {
+  const [head, b64] = dataUrl.split(',');
+  const mime = (head.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
+  const bin = atob(b64), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+function noticeAttachmentsHtml(n) {
+  const list = n.attachments || [];
+  if (!list.length) return '';
+  const imgs = list.map((a, i) => ({ a, i })).filter(x => x.a.kind === 'image');
+  const pdfs = list.map((a, i) => ({ a, i })).filter(x => x.a.kind === 'pdf');
+  return `<div style="margin-top:10px;">
+    ${imgs.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${imgs.map(x => `<img src="${x.a.data}" alt="${esc(x.a.name)}" onclick="openNoticeAttachment('${n.id}',${x.i})" style="height:110px;max-width:100%;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;" />`).join('')}</div>` : ''}
+    ${pdfs.map(x => `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:var(--surface-alt);font-size:0.84rem;">
+      <span>📄 <strong>${esc(x.a.name)}</strong></span>
+      <span style="margin-left:auto;display:flex;gap:6px;">
+        <button class="btn btn-primary btn-sm" onclick="openNoticeAttachment('${n.id}',${x.i})">👁️ দেখুন</button>
+        <button class="btn btn-outline btn-sm" onclick="downloadNoticeAttachment('${n.id}',${x.i})">⬇️ ডাউনলোড</button>
+      </span></div>`).join('')}
+  </div>`;
+}
+function openNoticeAttachment(nid, idx) {
+  const a = db.notices.find(n => n.id === nid)?.attachments?.[idx];
+  if (!a) return;
+  if (a.kind === 'image') {
+    document.getElementById('lbTitle').textContent = '📎 ' + a.name;
+    document.getElementById('lbMediaWrap').innerHTML = `<img src="${a.data}" style="width:100%;max-height:56vh;object-fit:contain;" />`;
+    document.getElementById('lbDesc').textContent = '';
+    document.getElementById('lightboxModal').classList.add('open');
+    return;
+  }
+  const url = URL.createObjectURL(dataUrlToBlob(a.data));
+  if (!window.open(url, '_blank')) showToast('পপ-আপ ব্লক করা আছে। "ডাউনলোড" বাটন ব্যবহার করুন।');
+}
+function downloadNoticeAttachment(nid, idx) {
+  const a = db.notices.find(n => n.id === nid)?.attachments?.[idx];
+  if (!a) return;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(dataUrlToBlob(a.data));
+  link.download = a.name || 'notice-file';
+  document.body.appendChild(link); link.click(); link.remove();
+}
+async function addNotice(e) {
   e.preventDefault();
-  db.notices.unshift({ id: 'n_' + Date.now(), title: document.getElementById('ntTitle').value.trim(), category: document.getElementById('ntCat').value, date: document.getElementById('ntDate').value, body: document.getElementById('ntBody').value.trim() });
-  saveData(true); e.target.reset(); renderAll(); showToast('নোটিশ প্রকাশিত হয়েছে!');
+  const form = e.target;
+  const files = Array.from(document.getElementById('ntFiles').files || []);
+  if (files.length > NT_MAX_FILES) { showToast(`সর্বোচ্চ ${toBnNum(NT_MAX_FILES)}টি ফাইল সংযুক্ত করা যাবে।`); return; }
+  const attachments = [];
+  if (files.length) showToast('ফাইল প্রসেস হচ্ছে, একটু অপেক্ষা করুন...');
+  try {
+    for (const f of files) {
+      const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+      if (isPdf) {
+        if (f.size > NT_MAX_PDF) { showToast(`"${f.name}" ১.৫ MB-এর বেশি বড়। ছোট করে আবার দিন।`); return; }
+        const data = (await readFileAsDataURL(f)).replace(/^data:[^;,]*/, 'data:application/pdf');
+        attachments.push({ id: 'at_' + fbRid(), kind: 'pdf', name: f.name, data });
+      } else if (f.type.startsWith('image/')) {
+        attachments.push({ id: 'at_' + fbRid(), kind: 'image', name: f.name, data: await compressImageFile(f, 1000, 0.7) });
+      } else { showToast(`"${f.name}" সাপোর্টেড নয়। শুধু ছবি বা PDF দিন।`); return; }
+    }
+  } catch (err) { showToast('ফাইল পড়তে সমস্যা হয়েছে। আবার চেষ্টা করুন।'); return; }
+  db.notices.unshift({ id: 'n_' + Date.now(), title: document.getElementById('ntTitle').value.trim(), category: document.getElementById('ntCat').value, date: document.getElementById('ntDate').value, body: document.getElementById('ntBody').value.trim(), attachments });
+  saveData(true); form.reset(); renderAll(); showToast('নোটিশ প্রকাশিত হয়েছে!');
 }
 function deleteNotice(id) { db.notices = db.notices.filter(n => n.id !== id); saveData(true); renderAll(); }
 
@@ -4036,6 +4142,137 @@ async function deleteReply(fid, rid) {
   const f = db.feedback.find(x => x.id === fid);
   if (f) f.replies = (f.replies || []).filter(r => r.id !== rid);
   saveData(true); renderFeedback();
+}
+
+/* ============================================================
+   ★ নোটিশে ভিজিটরের মতামত (মন্তব্য + রিপ্লাই)
+   ============================================================ */
+const ntOpenPanels = new Set();
+const ntOpenReplies = new Set();
+function noticeCommentCount(n) {
+  return (n.comments || []).reduce((s, c) => s + 1 + (c.replies || []).length, 0);
+}
+function noticePreviewBtn(n) {
+  return `<div style="margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="openNoticeComments('${n.id}')">💬 মতামত দিন (${toBnNum(noticeCommentCount(n))})</button></div>`;
+}
+function noticeCommentsHtml(n) {
+  const comments = n.comments || [];
+  const open = ntOpenPanels.has(n.id);
+  return `
+  <div class="nt-comments">
+    <button class="btn btn-outline btn-sm" onclick="toggleNoticePanel('${n.id}')">💬 মতামত ও আলোচনা (${toBnNum(noticeCommentCount(n))})</button>
+    <div id="ntc-${n.id}" style="display:${open ? 'block' : 'none'};margin-top:10px;">
+      ${comments.map(c => `
+        <div class="fb-reply">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px;">
+            <strong>${esc(c.name || 'একজন ভিজিটর')}</strong>${c.admin ? ' <span class="badge badge-completed">🛡️ এডমিন</span>' : ''}
+            <small style="color:var(--muted);margin-left:auto;">${esc(c.date)}</small>
+          </div>
+          <div class="fb-text">${esc(c.text)}</div>
+          <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="toggleNoticeReply('${c.id}')">↩️ উত্তর (${toBnNum((c.replies || []).length)})</button>
+            ${adminLoggedIn ? `<button class="btn btn-danger btn-sm" onclick="deleteNoticeComment('${n.id}','${c.id}')">🗑️</button>` : ''}
+          </div>
+          ${(c.replies || []).length ? `<div class="fb-replies">${c.replies.map(r => `
+            <div class="fb-reply" style="background:var(--surface);">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px;">
+                <strong>${esc(r.name || 'একজন ভিজিটর')}</strong>${r.admin ? ' <span class="badge badge-completed">🛡️ এডমিন</span>' : ''}
+                <small style="color:var(--muted);margin-left:auto;">${esc(r.date)}</small>
+              </div>
+              <div class="fb-text">${esc(r.text)}</div>
+              ${adminLoggedIn ? `<div style="margin-top:4px;"><button class="btn btn-danger btn-sm" onclick="deleteNoticeReply('${n.id}','${c.id}','${r.id}')">🗑️</button></div>` : ''}
+            </div>`).join('')}</div>` : ''}
+          <form id="ntr-${c.id}" class="fb-reply-form" style="display:${ntOpenReplies.has(c.id) ? 'block' : 'none'};" onsubmit="submitNoticeReply(event,'${n.id}','${c.id}')">
+            <div class="form-group"><label>আপনার নাম</label><input type="text" id="ntrName-${c.id}" maxlength="60" value="${esc(adminLoggedIn ? 'এডমিন' : fbSavedName())}" required /></div>
+            <div class="form-group"><label>আপনার উত্তর</label><textarea id="ntrText-${c.id}" rows="2" maxlength="600" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-sm">📨 উত্তর পোস্ট করুন</button>
+          </form>
+        </div>`).join('') || '<p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">এখনো কোনো মতামত নেই। প্রথম মতামতটি আপনিই দিন।</p>'}
+      <form class="fb-reply-form" onsubmit="submitNoticeComment(event,'${n.id}')">
+        <div class="form-group"><label>আপনার নাম</label><input type="text" id="ntcName-${n.id}" maxlength="60" placeholder="নাম লিখুন" value="${esc(adminLoggedIn ? 'এডমিন' : fbSavedName())}" required /></div>
+        <div class="form-group"><label>এই নোটিশে আপনার মতামত</label><textarea id="ntcText-${n.id}" rows="3" maxlength="800" placeholder="শালীন ও গঠনমূলক ভাষায় লিখুন..." required></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary btn-sm">📨 মতামত পোস্ট করুন</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="sendNoticeCommentWa('${n.id}')">📤 এডমিনকে হোয়াটসঅ্যাপেও পাঠান</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+function toggleNoticePanel(nid) {
+  if (ntOpenPanels.has(nid)) ntOpenPanels.delete(nid); else ntOpenPanels.add(nid);
+  const p = document.getElementById('ntc-' + nid);
+  if (p) p.style.display = ntOpenPanels.has(nid) ? 'block' : 'none';
+}
+function toggleNoticeReply(cid) {
+  if (ntOpenReplies.has(cid)) ntOpenReplies.delete(cid); else ntOpenReplies.add(cid);
+  const f = document.getElementById('ntr-' + cid);
+  if (f) f.style.display = ntOpenReplies.has(cid) ? 'block' : 'none';
+}
+function openNoticeComments(nid) {
+  ntOpenPanels.add(nid);
+  const filter = document.getElementById('noticeCatFilter');
+  if (filter) filter.value = 'all';
+  switchTab('notices');
+  renderNotices();
+  const card = document.getElementById('notice-' + nid);
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function addNoticeCommentRecord(nid) {
+  const n = db.notices.find(x => x.id === nid);
+  if (!n) return false;
+  const name = document.getElementById('ntcName-' + nid).value.trim() || 'একজন ভিজিটর';
+  const text = document.getElementById('ntcText-' + nid).value.trim();
+  if (!text) { showToast('আপনার মতামত লিখুন।'); return false; }
+  if (!Array.isArray(n.comments)) n.comments = [];
+  n.comments.push({ id: 'nc_' + fbRid(), name, text, date: todayStr(), admin: Boolean(adminLoggedIn), replies: [] });
+  fbRememberName(name);
+  saveData(adminLoggedIn);
+  ntOpenPanels.add(nid);
+  renderNotices();
+  return { n, name, text };
+}
+function submitNoticeComment(e, nid) {
+  e.preventDefault();
+  if (addNoticeCommentRecord(nid)) showToast('আপনার মতামত যুক্ত হয়েছে। জাযাকাল্লাহু খাইরান!');
+}
+function sendNoticeCommentWa(nid) {
+  const n = db.notices.find(x => x.id === nid);
+  const name = document.getElementById('ntcName-' + nid).value.trim() || 'একজন ভিজিটর';
+  const text = document.getElementById('ntcText-' + nid).value.trim();
+  if (!n || !text) { showToast('আপনার মতামত লিখুন।'); return; }
+  const msg = `আসসালামু আলাইকুম,\n"${n.title}" নোটিশে আমার মতামত:\n\n${text}\n\n— ${name}`;
+  window.open(`https://wa.me/${waDigits()}?text=${encodeURIComponent(msg)}`, '_blank');
+  addNoticeCommentRecord(nid);
+}
+function submitNoticeReply(e, nid, cid) {
+  e.preventDefault();
+  const n = db.notices.find(x => x.id === nid);
+  const c = (n?.comments || []).find(x => x.id === cid);
+  if (!c) return;
+  const name = document.getElementById('ntrName-' + cid).value.trim() || 'একজন ভিজিটর';
+  const text = document.getElementById('ntrText-' + cid).value.trim();
+  if (!text) return;
+  if (!Array.isArray(c.replies)) c.replies = [];
+  c.replies.push({ id: 'nr_' + fbRid(), name, text, date: todayStr(), admin: Boolean(adminLoggedIn) });
+  fbRememberName(name);
+  saveData(adminLoggedIn);
+  ntOpenPanels.add(nid); ntOpenReplies.add(cid);
+  renderNotices(); showToast('আপনার উত্তর যুক্ত হয়েছে।');
+}
+async function deleteNoticeComment(nid, cid) {
+  if (!adminLoggedIn) return;
+  if (!(await customConfirm('এই মতামত ও এর সকল উত্তর মুছে ফেলবেন?'))) return;
+  const n = db.notices.find(x => x.id === nid);
+  if (n) n.comments = (n.comments || []).filter(c => c.id !== cid);
+  saveData(true); renderNotices();
+}
+async function deleteNoticeReply(nid, cid, rid) {
+  if (!adminLoggedIn) return;
+  if (!(await customConfirm('এই উত্তরটি মুছে ফেলবেন?'))) return;
+  const c = (db.notices.find(x => x.id === nid)?.comments || []).find(x => x.id === cid);
+  if (c) c.replies = (c.replies || []).filter(r => r.id !== rid);
+  saveData(true); renderNotices();
 }
 
 /* BOOTSTRAP APP */
